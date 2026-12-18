@@ -1,0 +1,20 @@
+From: Benjamin DUPUIS <poil@quake.fr>
+Subject: [PATCH] Disable getCapturePositionImpl
+
+The MTK legacy audio HAL predates get_capture_position: reading that
+field of its audio_stream_in crashes the audio HAL as soon as a
+recording starts.
+---
+diff --git a/audio/core/all-versions/default/StreamIn.cpp b/audio/core/all-versions/default/StreamIn.cpp
+index caf8bae..7c10b80 100644
+--- a/audio/core/all-versions/default/StreamIn.cpp
++++ b/audio/core/all-versions/default/StreamIn.cpp
+@@ -425,6 +425,8 @@ Result StreamIn::getCapturePositionImpl(audio_stream_in_t* stream, uint64_t* fra
+     // spam the log in this case.
+     static const std::vector<int> ignoredErrors{ENOSYS};
+     Result retval(Result::NOT_SUPPORTED);
++    // MTK legacy HALs predate get_capture_position: the field is garbage there
++    if (true) return retval;
+     if (stream->get_capture_position == NULL) return retval;
+     int64_t halFrames, halTime;
+     retval = Stream::analyzeStatus("get_capture_position",
