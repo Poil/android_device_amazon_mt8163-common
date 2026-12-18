@@ -1,5 +1,8 @@
 #!/system/bin/sh
 
+# Only for the amonet layout (boot_x/recovery_x); nothing to fix elsewhere
+[ -e /dev/block/platform/mtk-msdc.0/by-name/boot_x ] || exit 0
+
 REAL_BOOT=`readlink -f /dev/block/platform/mtk-msdc.0/by-name/boot_x`
 REAL_RECOVERY=`readlink -f /dev/block/platform/mtk-msdc.0/by-name/recovery_x`
 AMONET_BOOT=`readlink -f /dev/block/platform/mtk-msdc.0/by-name/boot`

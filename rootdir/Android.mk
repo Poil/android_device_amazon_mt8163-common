@@ -1,8 +1,15 @@
 LOCAL_PATH := $(call my-dir)
 
+# A device can use its own fstab: MT8163_FSTAB := <path from the source root>
+ifneq ($(MT8163_FSTAB),)
+MT8163_FSTAB_SRC := ../../../../$(MT8163_FSTAB)
+else
+MT8163_FSTAB_SRC := etc/fstab.mt8163
+endif
+
 include $(CLEAR_VARS)
 LOCAL_MODULE       := fstab.mt8163
-LOCAL_SRC_FILES    := etc/fstab.mt8163
+LOCAL_SRC_FILES    := $(MT8163_FSTAB_SRC)
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)
 include $(BUILD_PREBUILT)
@@ -10,7 +17,7 @@ include $(BUILD_PREBUILT)
 include $(CLEAR_VARS)
 LOCAL_MODULE       := fstab.mt8163_ramdisk
 LOCAL_MODULE_STEM  := fstab.mt8163
-LOCAL_SRC_FILES    := etc/fstab.mt8163
+LOCAL_SRC_FILES    := $(MT8163_FSTAB_SRC)
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH  := $(TARGET_RAMDISK_OUT)
 include $(BUILD_PREBUILT)
