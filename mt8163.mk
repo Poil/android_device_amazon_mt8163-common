@@ -204,8 +204,12 @@ PRODUCT_PACKAGES += \
     fix-symlinks.sh
 
 # Recovery
+# Amazon (amonet) recovery scripts; a device without the amonet layout sets
+# MT8163_NO_AMONET := true and provides its own recovery files
+ifneq ($(MT8163_NO_AMONET),true)
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/recovery/root,recovery/root)
+endif
 
 # Remove Useless Packages
 PRODUCT_PACKAGES += \
