@@ -21,6 +21,8 @@ inline const char* BtmGetDefaultName()
             return "Fire HD8 2017";
         } else if (strstr(device, "giza") != NULL) {
             return "Fire HD8 2016";
+        } else if (strstr(device, "a3a40") != NULL) {
+            return "Acer Iconia Tab 10";
         }
 
 	return "Fire HD8";
