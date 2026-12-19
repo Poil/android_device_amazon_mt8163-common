@@ -1,5 +1,6 @@
 cc_library_shared {
     name: "libshim_log",
+    recovery_available: true,
     srcs: ["libshim_log.cpp"],
     shared_libs: [
         "liblog",
@@ -103,6 +104,7 @@ cc_library_shared {
 
 cc_library_shared {
     name: "libshim_atomic",
+    recovery_available: true,
     srcs: [
         "libshim_atomic.cpp",
     ],
@@ -140,6 +142,7 @@ cc_library_shared {
 
 cc_library_shared {
     name: "libshim_pthread",
+    recovery_available: true,
     srcs: ["libshim_pthread.cpp"],
     shared_libs: ["libc"],
     stl: "none",
@@ -162,6 +165,7 @@ cc_library_shared {
 
 cc_library {
     name: "libshim_base",
+    recovery_available: true,
     srcs: ["libshim_base.cpp"],
     shared_libs: ["libbase"],
 }
